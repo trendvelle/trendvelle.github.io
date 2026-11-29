@@ -70,6 +70,28 @@
   .card:hover .carbtn, .carbtn:focus-visible { opacity:1; }
   .carbtn.prev { left:8px; } .carbtn.next { right:8px; }
   @media (hover:none) { .carbtn { opacity:.85; } }
+
+  /* refresh */
+  :root { --accent:#ff5a3c; --warm:#faf6f1; }
+  body { background:var(--warm); }
+  .topbar { background:linear-gradient(90deg,#111,#2a2a2a); }
+  header { background:rgba(250,246,241,.92); backdrop-filter:blur(8px); }
+  .hero { padding:72px 24px 56px; }
+  .hero h1 { text-transform:none; letter-spacing:-.035em; line-height:1; }
+  .hero p { font-size:17px; color:#555; max-width:460px; }
+  .hero .cta { background:var(--ink); color:#fff; border-radius:999px; padding:16px 38px; border-color:var(--ink); }
+  .hero .cta:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .hero .heroimg { border-radius:28px; box-shadow:0 30px 60px -25px rgba(0,0,0,.35); }
+  .section-title { color:#111; font-size:13px; }
+  .card { border:0; border-radius:20px; overflow:hidden; box-shadow:0 2px 14px rgba(0,0,0,.06); }
+  .card:hover { box-shadow:0 16px 36px -14px rgba(0,0,0,.25); transform:translateY(-3px); }
+  .card .name { text-transform:none; letter-spacing:0; font-size:15px; min-height:2.6em; }
+  .card .desc { font-size:13px; }
+  .price { font-size:18px; }
+  .buy { background:var(--ink); color:#fff; border-radius:999px; border-color:var(--ink); padding:10px 22px; }
+  .buy:hover { background:var(--accent); border-color:var(--accent); }
+  .badge { position:absolute; top:12px; left:12px; z-index:2; background:var(--accent); color:#fff; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; padding:5px 11px; border-radius:999px; }
+  .about { background:#fff; border-radius:28px; margin-bottom:60px; }
 </style>
 </head>
 <body>
@@ -88,15 +110,42 @@
 </header>
 
 <section class="hero" id="top">
-  <div><h1>Everyday<br>Upgrades.</h1>
+  <div><h1>Everyday<br>upgrades.</h1>
   <p>Useful finds for your home, your desk and your day. Picked for quality, priced for everyone, shipped free worldwide from our overseas supplier partners.</p>
   <a class="cta" href="#shop">Shop the collection</a></div>
   <div class="heroimg"><img src="assets/assets/sunset-lamp.svg" alt="Sunset projection lamp" width="1000" height="1000" decoding="async"></div>
 </section>
 
-<div class="section-title" id="shop"><span>The Collection</span><span>15 pieces</span></div>
+<div class="section-title" id="shop"><span>The Collection</span><span>18 pieces</span></div>
 
 <main class="grid">
+
+  <article class="card">
+    <div class="imgwrap"><span class="badge">New</span><div class="track"><img src="assets/img/1-corner-lamp.jpg" alt="RGB corner floor lamp" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/2-corner-lamp-2.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/3-corner-lamp-3.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/4-corner-lamp-4.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/5-corner-lamp-5.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"></div><button class="carbtn prev" aria-label="Previous photo">&#8249;</button><button class="carbtn next" aria-label="Next photo">&#8250;</button></div>
+    <div class="body">
+      <div class="name">Corner RGB Floor Lamp</div>
+      <div class="desc">Slim corner light with remote and app control. 16 million colors, music modes, fills a room with mood light.</div>
+      <div class="row"><span class="price">$39.99</span><button class="buy" data-product="corner-lamp" data-link="https://www.paypal.com/ncp/payment/8JHW4HHP62782">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><span class="badge">New</span><div class="track"><img src="assets/img/12-neck-pillow.jpg" alt="Heated vibration neck massage pillow" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/13-neck-pillow-2.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/14-neck-pillow-3.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/15-neck-pillow-4.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/16-neck-pillow-5.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/17-neck-pillow-6.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"></div><button class="carbtn prev" aria-label="Previous photo">&#8249;</button><button class="carbtn next" aria-label="Next photo">&#8250;</button></div>
+    <div class="body">
+      <div class="name">Heated Neck Massage Pillow</div>
+      <div class="desc">Adjustable-height neck support with gentle heat and vibration. Unwind after a long day.</div>
+      <div class="row"><span class="price">$39.99</span><button class="buy" data-product="neck-pillow" data-link="https://www.paypal.com/ncp/payment/SFF9FDX4S8S2N">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><span class="badge">New</span><div class="track"><img src="assets/img/6-handle-massager.jpg" alt="Extended-handle percussion massager" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/7-handle-massager-2.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/8-handle-massager-3.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/9-handle-massager-4.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/10-handle-massager-5.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"><img src="assets/img/11-handle-massager-6.jpg" alt="" width="900" height="900" loading="lazy" decoding="async"></div><button class="carbtn prev" aria-label="Previous photo">&#8249;</button><button class="carbtn next" aria-label="Next photo">&#8250;</button></div>
+    <div class="body">
+      <div class="name">Long-Handle Percussion Massager</div>
+      <div class="desc">Curved handle reaches your back and shoulders on your own. Four heads, one-button control, USB rechargeable.</div>
+      <div class="row"><span class="price">$34.99</span><button class="buy" data-product="handle-massager" data-link="https://www.paypal.com/ncp/payment/RKFJC2YCJXMU8">Buy</button></div>
+    </div>
+  </article>
 
   <article class="card">
     <div class="imgwrap"><div class="track"><img src="assets/assets/phone-case.svg" alt="Luxury magnetic phone case" width="1000" height="1000" loading="lazy" decoding="async">
