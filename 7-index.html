@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRENDVELLE — Everyday Upgrades</title>
+<meta name="description" content="Trendvelle — curated everyday upgrades. Free worldwide shipping.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --ink:#111; --paper:#fff; --grey:#f4f4f4; }
+  body { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .topbar { background:var(--ink); color:var(--paper); text-align:center; font-size:11px; letter-spacing:.22em; padding:9px 12px; text-transform:uppercase; }
+  header { position:sticky; top:0; background:var(--paper); border-bottom:1px solid #e6e6e6; z-index:10; }
+  .nav { max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:18px 24px; }
+  .logo { font-size:20px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; }
+  .nav ul { display:flex; gap:28px; list-style:none; font-size:12px; letter-spacing:.18em; text-transform:uppercase; }
+  .nav ul a:hover { border-bottom:1px solid var(--ink); }
+  .hero { max-width:1280px; margin:0 auto; padding:96px 24px 72px; }
+  .hero h1 { font-size:clamp(44px,7vw,96px); line-height:.98; font-weight:700; letter-spacing:-.02em; text-transform:uppercase; }
+  .hero p { margin-top:22px; font-size:15px; max-width:420px; line-height:1.6; color:#444; }
+  .hero .cta { display:inline-block; margin-top:34px; border:1px solid var(--ink); padding:14px 42px; font-size:12px; letter-spacing:.22em; text-transform:uppercase; transition:.2s; }
+  .hero .cta:hover { background:var(--ink); color:var(--paper); }
+  .section-title { max-width:1280px; margin:0 auto; padding:0 24px 26px; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#777; display:flex; justify-content:space-between; }
+  .grid { max-width:1280px; margin:0 auto; padding:0 24px 90px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  @media (max-width:1024px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .grid{ grid-template-columns:1fr;} .nav{padding:16px 14px;} .nav ul{gap:10px;font-size:10px;letter-spacing:.1em;} .logo{font-size:15px;letter-spacing:.18em;} }
+  .card { border:1px solid #ececec; background:var(--paper); display:flex; flex-direction:column; transition:.2s; }
+  .card:hover { border-color:var(--ink); }
+  .card .imgwrap { background:var(--grey); aspect-ratio:1/1; overflow:hidden; }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .body { padding:18px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card .name { font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; line-height:1.45; }
+  .card .desc { font-size:12px; color:#666; line-height:1.5; }
+  .card .row { margin-top:auto; display:flex; align-items:center; justify-content:space-between; padding-top:10px; }
+  .price { font-size:14px; font-weight:700; letter-spacing:.04em; }
+  .mkt { display:block; color:#999; font-weight:400; font-size:11px; margin-top:3px; letter-spacing:.02em; }
+  .buy { border:1px solid var(--ink); background:var(--paper); padding:9px 18px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; transition:.2s; }
+  .buy:hover { background:var(--ink); color:var(--paper); }
+  .strip { border-top:1px solid #e6e6e6; border-bottom:1px solid #e6e6e6; }
+  .strip .inner { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); }
+  .strip div.cell { padding:34px 24px; text-align:center; font-size:12px; letter-spacing:.16em; text-transform:uppercase; border-right:1px solid #e6e6e6; }
+  .strip div.cell:last-child { border-right:none; }
+  .strip small { display:block; margin-top:8px; color:#777; letter-spacing:.04em; text-transform:none; font-size:12px; }
+  .about { max-width:720px; margin:0 auto; padding:90px 24px; text-align:center; }
+  .about h2 { font-size:26px; letter-spacing:.24em; text-transform:uppercase; margin-bottom:22px; }
+  .about p { font-size:14px; line-height:1.8; color:#444; }
+  footer { border-top:1px solid #e6e6e6; }
+  .foot { max-width:1280px; margin:0 auto; padding:44px 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; font-size:12px; color:#555; }
+  .foot .flogo { font-weight:700; letter-spacing:.3em; color:var(--ink); }
+  .foot a:hover { color:var(--ink); }
+
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+  .hero .heroimg { aspect-ratio:4/5; background:var(--grey); overflow:hidden; }
+  .hero .heroimg img { width:100%; height:100%; object-fit:cover; display:block; }
+  @media (max-width:820px){ .hero{ grid-template-columns:1fr; padding-top:48px; gap:32px; } .hero .heroimg{ aspect-ratio:1/1; } }
+  .card .imgwrap img { transition:transform .6s ease; }
+  .card:hover .imgwrap img { transform:scale(1.04); }
+  .card { animation:fadein .6s ease both; }
+  @keyframes fadein { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+  html { scroll-behavior:smooth; }
+  .card .name { min-height:2.9em; }
+  .buy { min-width:96px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">Free worldwide shipping on every order &nbsp;·&nbsp; Ships from overseas, 10–20 business days</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top">Trendvelle</a>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div><h1>Everyday<br>Upgrades.</h1>
+  <p>Useful finds for your home, your desk and your day. Picked for quality, priced for everyone, shipped free worldwide from our overseas supplier partners.</p>
+  <a class="cta" href="#shop">Shop the collection</a></div>
+  <div class="heroimg"><img src="assets/assets/sunset-lamp.svg" alt="Sunset projection lamp" width="1000" height="1000" decoding="async"></div>
+</section>
+
+<div class="section-title" id="shop"><span>The Collection</span><span>08 pieces</span></div>
+
+<main class="grid">
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/phone-case.svg" alt="Luxury magnetic phone case" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Luggage-Texture Phone Case</div>
+      <div class="desc">Premium magnetic case with raised lens guard for iPhone. Minimal look, serious protection.</div>
+      <div class="row"><span class="price">$34.99<span class="mkt">Similar US stores: $39.99&ndash;$49.95</span></span><button class="buy" data-product="phone-case" data-link="https://www.paypal.com/ncp/payment/QATNBR7QA654U">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/drawer-organizer.svg" alt="Clear acrylic drawer organizer set" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Acrylic Organizer Set</div>
+      <div class="desc">Stackable clear trays for makeup, desk and drawer. Mix sizes, see everything, lose nothing.</div>
+      <div class="row"><span class="price">$19.99<span class="mkt">Amazon equivalent: $22.99</span></span><button class="buy" data-product="drawer-organizer" data-link="https://www.paypal.com/ncp/payment/VN7S8R3BVPHV2">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/hair-clipper.svg" alt="Cordless hair clipper kit" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Cordless Clipper Kit</div>
+      <div class="desc">USB rechargeable pro clipper with guards, LCD display and all-metal body. Barbershop cuts at home.</div>
+      <div class="row"><span class="price">$34.99<span class="mkt">Similar US sets: $37.99&ndash;$49.00</span></span><button class="buy" data-product="hair-clipper" data-link="https://www.paypal.com/ncp/payment/KE7WTB4QPJL4J">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/resistance-bands.svg" alt="Resistance bands set with handles and door anchor" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Resistance Bands Set</div>
+      <div class="desc">11-piece stackable band kit: 5 bands, handles, ankle straps and door anchor. A full gym in a bag.</div>
+      <div class="row"><span class="price">$24.99<span class="mkt">Amazon equivalent: $26.97</span></span><button class="buy" data-product="resistance-bands" data-link="https://www.paypal.com/ncp/payment/WC9GCNLLLJKYJ">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/sunset-lamp.svg" alt="Sunset projection lamp with remote" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Sunset Projection Lamp</div>
+      <div class="desc">16-color sunset projector with remote. Golden-hour light for photos, movies and slow evenings.</div>
+      <div class="row"><span class="price">$12.99<span class="mkt">US stores: $10.39&ndash;$24.99</span></span><button class="buy" data-product="sunset-lamp" data-link="https://www.paypal.com/ncp/payment/TDNUFLJTNNJLE">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/magnetic-cable.svg" alt="3 in 1 magnetic charging cable" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Magnetic 3-in-1 Cable</div>
+      <div class="desc">One 540&deg; rotating cable with USB-C, Lightning and Micro tips. Fast charge, tangle free.</div>
+      <div class="row"><span class="price">$8.99<span class="mkt">Amazon multipacks: $10&ndash;$17</span></span><button class="buy" data-product="magnetic-cable" data-link="https://www.paypal.com/ncp/payment/VHTWPNJQ365PJ">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/car-holder.svg" alt="Gravity car phone holder" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Gravity Car Mount</div>
+      <div class="desc">One-hand air-vent phone holder. Auto-locks by gravity, fits every phone, zero wobble.</div>
+      <div class="row"><span class="price">$11.99<span class="mkt">Amazon equivalent: $13.99</span></span><button class="buy" data-product="car-holder" data-link="https://www.paypal.com/ncp/payment/MCLMQQNQTPTBG">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/scalp-massager.svg" alt="Scalp massager shampoo brush" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Scalp Care Brush</div>
+      <div class="desc">Soft silicone shampoo brush with wooden grip. Deep-clean scalp massage for healthier hair.</div>
+      <div class="row"><span class="price">$8.99<span class="mkt">Basic plastic version: $6.49</span></span><button class="buy" data-product="scalp-massager" data-link="https://www.paypal.com/ncp/payment/RQVU8Z293M6F8">Buy</button></div>
+    </div>
+  </article>
+
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/star-projector.svg" alt="Star galaxy projector night light" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Star Galaxy Projector</div>
+      <div class="desc">Nebula and star projector that fills any room with a moving night sky. Remote and timer included.</div>
+      <div class="row"><span class="price">$19.99<span class="mkt">Similar US stores: $24.99&ndash;$34.99</span></span><button class="buy" data-product="star-projector" data-link="https://www.paypal.com/ncp/payment/93FMHGSMEDBRJ">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/flame-diffuser.svg" alt="Flame effect aroma diffuser" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Flame Aroma Diffuser</div>
+      <div class="desc">Ultrasonic diffuser with a warm flame-light effect. Cozy light and your favorite scent in one.</div>
+      <div class="row"><span class="price">$24.99<span class="mkt">Similar US stores: $29.99&ndash;$39.99</span></span><button class="buy" data-product="flame-diffuser" data-link="https://www.paypal.com/ncp/payment/BLZGA6SVA627E">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/electric-scalp-massager.svg" alt="Electric scalp massager" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Electric Scalp Massager</div>
+      <div class="desc">Rechargeable scalp massager with soft rotating nodes. Deep relaxation, happier scalp.</div>
+      <div class="row"><span class="price">$24.99<span class="mkt">Similar US stores: $29.99&ndash;$39.95</span></span><button class="buy" data-product="electric-scalp-massager" data-link="https://www.paypal.com/ncp/payment/2B3UX4E2K7EMG">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/eye-massager.svg" alt="Heated eye massager mask" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Heated Eye Massager</div>
+      <div class="desc">Warm compression eye mask that melts away screen fatigue. Foldable, rechargeable, travel ready.</div>
+      <div class="row"><span class="price">$27.99<span class="mkt">Similar US stores: $34.99&ndash;$45.99</span></span><button class="buy" data-product="eye-massager" data-link="https://www.paypal.com/ncp/payment/3L96F96J5KFZL">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/car-led-strips.svg" alt="Car interior LED strip lights" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Car Interior LED Strip Lights</div>
+      <div class="desc">App-controlled ambient light strips with music sync. Your car, in your colors.</div>
+      <div class="row"><span class="price">$18.99<span class="mkt">Similar US stores: $22.99&ndash;$29.99</span></span><button class="buy" data-product="car-led-strips" data-link="https://www.paypal.com/ncp/payment/5H56MSXA347W4">Buy</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="imgwrap"><img src="assets/assets/pet-hair-remover.svg" alt="Reusable pet hair remover roller" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="name">Pet Hair Remover Roller</div>
+      <div class="desc">Reusable roller that lifts fur from sofas, clothes and car seats. No refills, no waste.</div>
+      <div class="row"><span class="price">$12.99<span class="mkt">Similar US stores: $15.99&ndash;$24.99</span></span><button class="buy" data-product="pet-hair-remover" data-link="https://www.paypal.com/ncp/payment/BGKBQYV2BKYLG">Buy</button></div>
+    </div>
+  </article>
+
+</main>
+
+<div class="strip">
+  <div class="inner">
+    <div class="cell">Free shipping<small>On every order, worldwide</small></div>
+    <div class="cell">Secure checkout<small>Encrypted online payment</small></div>
+    <div class="cell">Ships from overseas<small>Estimated delivery 10–20 business days, tracking provided</small></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <h2>About</h2>
+  <p>Trendvelle is a small curated store. We pick a short list of genuinely useful products, check supplier ratings and order history, and sell only what we would keep ourselves. No noise, no thousand-page catalog. Every order ships free worldwide from overseas supplier warehouses. Please allow an estimated 10 to 20 business days for delivery.</p>
+</section>
+
+<footer id="contact">
+  <div class="foot">
+    <span class="flogo">TRENDVELLE</span>
+    <span>Contact: <a href="mailto:mohamed.a.eid.eng@gmail.com">mohamed.a.eid.eng@gmail.com</a></span>
+    <span>&copy; 2026 Trendvelle. All prices in USD.</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.buy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var link=b.getAttribute('data-link');
+      if(link){ window.open(link,'_blank'); }
+      else { alert('Checkout for "'+b.getAttribute('data-product')+'" opens here once payment links are connected.'); }
+    });
+  });
+</script>
+
+</body>
+</html>
